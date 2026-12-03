@@ -38,13 +38,13 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 22px 20px;
+      padding: 20px;
       border-bottom: 4px solid var(--accent);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .header-container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -54,7 +54,7 @@
     }
 
     .brand-info h1 {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
@@ -76,9 +76,9 @@
     }
 
     main {
-      max-width: 1240px;
+      max-width: 1260px;
       width: 100%;
-      margin: 22px auto;
+      margin: 20px auto;
       padding: 0 16px;
       display: grid;
       grid-template-columns: 350px 1fr;
@@ -144,6 +144,19 @@
       color: var(--muted);
     }
 
+    .copy-toast {
+      display: none;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: center;
+    }
+
     .notice-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -160,14 +173,14 @@
       box-shadow: 0 4px 16px rgba(15, 61, 104, 0.06);
       display: flex;
       flex-direction: column;
-      height: 650px;
+      height: 670px;
       overflow: hidden;
     }
 
     .chat-header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 18px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -179,97 +192,25 @@
       font-weight: 800;
     }
 
-    .chat-header span {
+    .chat-header a {
       font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .chat-messages {
-      flex: 1;
-      padding: 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #f9fbfe;
-    }
-
-    .msg {
-      max-width: 88%;
-      padding: 12px 15px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #ffffff;
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg.loading {
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .chat-input-area {
-      padding: 12px 14px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-    }
-
-    #userInput {
-      flex: 1;
-      resize: none;
-      min-height: 48px;
-      max-height: 130px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    #userInput:focus {
-      border-color: var(--primary);
-    }
-
-    #sendBtn {
-      background: var(--primary);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .chat-header a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .chat-iframe {
+      width: 100%;
+      height: 100%;
       border: none;
-      border-radius: 10px;
-      padding: 0 20px;
-      height: 48px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    #sendBtn:hover {
-      background: var(--primary-dark);
-    }
-
-    #sendBtn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+      flex: 1;
     }
 
     footer {
@@ -287,7 +228,7 @@
         grid-template-columns: 1fr;
       }
       .chat-card {
-        height: 560px;
+        height: 580px;
       }
     }
   </style>
@@ -307,39 +248,40 @@
   <main>
     <aside class="sidebar">
       <div class="panel">
-        <h2>ابدأ سريعاً (اختر خدمة لوضع السؤال)</h2>
+        <h2>ابدأ سريعاً (اضغط لنسخ قالب السؤال)</h2>
         <div class="quick-prompts">
-          <button class="prompt-btn" onclick="fillPrompt('أرغب في بدء رحلة التعاون البحثي الدولي خطوة بخطوة. كليتي هي: [اكتب الكلية]، وتخصصي الدقيق هو: [اكتب التخصص].')">
+          <button class="prompt-btn" onclick="copyPrompt('أرغب في بدء رحلة التعاون البحثي الدولي خطوة بخطوة. كليتي هي: [اكتب الكلية]، وتخصصي الدقيق هو: [اكتب التخصص].')">
             <strong>1. رحلة الباحث (4 مراحل)</strong>
             <span>تخطيط الشراكة من الفكرة وحتى المشروع المشترك</span>
           </button>
 
-          <button class="prompt-btn" onclick="fillPrompt('ابحث لي في OpenAlex عن باحثين دوليين متخصصين في مجال: [اكتب التخصص باللغة الإنجليزية]، مع عرض جامعاتهم وروابط ملفاتهم وأدلة التحقق.')">
+          <button class="prompt-btn" onclick="copyPrompt('ابحث لي في OpenAlex عن باحثين دوليين متخصصين في مجال: [اكتب التخصص باللغة الإنجليزية]، مع عرض جامعاتهم وروابط ملفاتهم وأدلة التحقق.')">
             <strong>2. اكتشاف الشركاء الدوليين (OpenAlex)</strong>
             <span>البحث المباشر عن باحثين ومؤسسات عالمية</span>
           </button>
 
-          <button class="prompt-btn" onclick="fillPrompt('أريد تقييم شريك بحثي محتمل وفق نموذج الـ 100 نقطة. هذه البيانات المتوفرة لديّ عنه: [اكتب بيانات الباحث والمجال].')">
+          <button class="prompt-btn" onclick="copyPrompt('أريد تقييم شريك بحثي محتمل وفق نموذج الـ 100 نقطة. هذه البيانات المتوفرة لديّ عنه: [اكتب بيانات الباحث والمجال].')">
             <strong>3. أداة تقييم الشريك (100 نقطة)</strong>
             <span>تحليل التوافق البحثي والموثوقية بالأوزان المعتمدة</span>
           </button>
 
-          <button class="prompt-btn" onclick="fillPrompt('أريد التحقق من سلامة مجلة علمية قبل النشر وتجنب المجلات المفترسة. اسم المجلة: [اكتب الاسم]، ورقم ISSN: [اكتب الرقم].')">
+          <button class="prompt-btn" onclick="copyPrompt('أريد التحقق من سلامة مجلة علمية قبل النشر وتجنب المجلات المفترسة. اسم المجلة: [اكتب الاسم]، ورقم ISSN: [اكتب الرقم].')">
             <strong>4. مساعد النشر العلمي الآمن</strong>
             <span>فحص المجلات والتصنيفات وفق Scopus وWoS وDOAJ</span>
           </button>
 
-          <button class="prompt-btn" onclick="fillPrompt('اكتب لي قالب رسالة تواصل أكاديمية احترافية باللغة الإنجليزية لطلب تعاون بحثي مشترك في تخصص: [اكتب التخصص].')">
+          <button class="prompt-btn" onclick="copyPrompt('اكتب لي قالب رسالة تواصل أكاديمية احترافية باللغة الإنجليزية لطلب تعاون بحثي مشترك في تخصص: [اكتب التخصص].')">
             <strong>5. قوالب التواصل الأكاديمي</strong>
             <span>صياغة رسائل رسمية للشراكة والإشراف المشترك</span>
           </button>
         </div>
+        <div id="copyToast" class="copy-toast">تم نسخ قالب السؤال! الصقه في مربع الدردشة (Ctrl + V)</div>
       </div>
 
       <div class="panel">
         <h2>إرشادات الاستخدام</h2>
         <div class="notice-box">
-          • بالضغط على أي بطاقة يُوضع قالب السؤال مباشرة في صندوق الكتابة لتُكمل بيانات تخصصك.<br />
+          • بالضغط على أي بطاقة بالأعلى يُنسخ قالب السؤال تلقائياً لتلصقه في خانة الدردشة وتُكمل بيانات تخصصك.<br />
           • يُرجى عدم إدخال أي بيانات بحثية سرية أو غير منشورة لحماية الملكية الفكرية.<br />
           • راجع دائماً الروابط والمصادر الرسمية المرفقة في ردود المساعد.
         </div>
@@ -349,19 +291,15 @@
     <section class="chat-card">
       <div class="chat-header">
         <h3>المحادثة التفاعلية المباشرة</h3>
-        <span>متصل بـ n8n + OpenAlex</span>
+        <a href="https://solavaelgohary.app.n8n.cloud/webhook/acd2ffb1-dfec-44e3-90f3-ab451f6544aa/chat" target="_blank" rel="noopener">فتح في نافذة مستقلة ↗</a>
       </div>
 
-      <div id="chatMessages" class="chat-messages">
-        <div class="msg bot">أهلاً بك في <strong>المساعد الذكي للتعاون البحثي الدولي – جامعة بورسعيد</strong> (الإدارة العامة للمكتبات).
-
-كيف يمكنني مساعدتك اليوم؟ يُرجى ذكر <strong>كليتك</strong> و<strong>تخصصك الدقيق</strong> و<strong>موضوع البحث</strong> لتقديم إجابة مخصصة.</div>
-      </div>
-
-      <div class="chat-input-area">
-        <textarea id="userInput" placeholder="اكتب سؤالك البحثي هنا أو اضغط Enter للإرسال (Shift + Enter لسطر جديد)..."></textarea>
-        <button id="sendBtn" onclick="sendMessage()">إرسال</button>
-      </div>
+      <iframe
+        class="chat-iframe"
+        src="https://solavaelgohary.app.n8n.cloud/webhook/acd2ffb1-dfec-44e3-90f3-ab451f6544aa/chat"
+        title="المساعد الذكي للتعاون البحثي الدولي – جامعة بورسعيد"
+        allow="clipboard-write">
+      </iframe>
     </section>
   </main>
 
@@ -370,81 +308,15 @@
   </footer>
 
   <script>
-    const CHAT_WEBHOOK_URL = 'https://solavaelgohary.app.n8n.cloud/webhook/acd2ffb1-dfec-44e3-90f3-ab451f6544aa/chat';
-    const sessionId = 'psu-' + Math.random().toString(36).substring(2, 12);
-
-    const chatMessages = document.getElementById('chatMessages');
-    const userInput = document.getElementById('userInput');
-    const sendBtn = document.getElementById('sendBtn');
-
-    function fillPrompt(text) {
-      userInput.value = text;
-      userInput.focus();
+    function copyPrompt(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 3500);
+      });
     }
-
-    function appendMessage(text, type, isHtml = false) {
-      const div = document.createElement('div');
-      div.className = `msg ${type}`;
-      if (isHtml) {
-        div.innerHTML = text;
-      } else {
-        div.textContent = text;
-      }
-      chatMessages.appendChild(div);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-      return div;
-    }
-
-    async function sendMessage() {
-      const text = userInput.value.trim();
-      if (!text) return;
-
-      appendMessage(text, 'user');
-      userInput.value = '';
-      sendBtn.disabled = true;
-
-      const loadingEl = appendMessage('جارٍ تحليل الاستفسار والبحث في المصادر...', 'bot loading');
-
-      try {
-        const response = await fetch(CHAT_WEBHOOK_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            action: 'sendMessage',
-            sessionId: sessionId,
-            chatInput: text,
-          }),
-        });
-
-        const data = await response.json();
-        const reply =
-          data.output ||
-          data.text ||
-          (Array.isArray(data) && (data[0]?.output || data[0]?.text)) ||
-          'تم استلام رسالتك بنجاح، يرجى إعادة المحاولة إذا لم يظهر نص الرد.';
-
-        loadingEl.remove();
-        appendMessage(reply, 'bot');
-      } catch (err) {
-        loadingEl.remove();
-        appendMessage(
-          'تعذر الاتصال المباشر بالمساعد حالياً. تأكدي من نشر المسار (Published) في n8n ومن السماح بالوصول العام للمحادثة (Make Chat Publicly Available).',
-          'bot'
-        );
-      } finally {
-        sendBtn.disabled = false;
-        userInput.focus();
-      }
-    }
-
-    userInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-      }
-    });
   </script>
 
 </body>
