@@ -97,4 +97,265 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 61,
+      box-shadow: 0 2px 8px rgba(15, 61, 104, 0.04);
+    }
+
+    .panel h2 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 800;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .prompt-btn {
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .prompt-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .prompt-btn strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .prompt-btn span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .copy-toast {
+      display: none;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #78350f;
+    }
+
+    .assistant-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 61, 104, 0.06);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      min-height: 520px;
+    }
+
+    .assistant-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .assistant-box h3 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .assistant-box p {
+      max-width: 620px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .launch-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-bottom: 3px solid var(--accent);
+      transition: transform 0.15s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .steps-mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: right;
+      max-width: 620px;
+      width: 100%;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .steps-mini strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .assistant-box {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand-info">
+        <h1>المساعد الذكي للتعاون البحثي الدولي – جامعة بورسعيد</h1>
+        <p>الإدارة العامة للمكتبات | دعم البحث العلمي والشراكات الأكاديمية الدولية</p>
+      </div>
+      <div class="badge">خدمة إلكترونية مجانية للباحثين</div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>ابدأ سريعاً (اضغط لنسخ قالب السؤال)</h2>
+        <div class="quick-prompts">
+          <button class="prompt-btn" onclick="copyPrompt('أرغب في بدء رحلة التعاون البحثي الدولي خطوة بخطوة. كليتي هي: [اكتب الكلية]، وتخصصي الدقيق هو: [اكتب التخصص].')">
+            <strong>1. رحلة الباحث (4 مراحل)</strong>
+            <span>تخطيط الشراكة من الفكرة وحتى المشروع المشترك</span>
+          </button>
+
+          <button class="prompt-btn" onclick="copyPrompt('ابحث لي في OpenAlex عن باحثين دوليين متخصصين في مجال: [اكتب التخصص باللغة الإنجليزية]، مع عرض جامعاتهم وروابط ملفاتهم وأدلة التحقق.')">
+            <strong>2. اكتشاف الشركاء الدوليين (OpenAlex)</strong>
+            <span>البحث المباشر عن باحثين ومؤسسات عالمية</span>
+          </button>
+
+          <button class="prompt-btn" onclick="copyPrompt('أريد تقييم شريك بحثي محتمل وفق نموذج الـ 100 نقطة. هذه البيانات المتوفرة لديّ عنه: [اكتب بيانات الباحث والمجال].')">
+            <strong>3. أداة تقييم الشريك (100 نقطة)</strong>
+            <span>تحليل التوافق البحثي والموثوقية بالأوزان المعتمدة</span>
+          </button>
+
+          <button class="prompt-btn" onclick="copyPrompt('أريد التحقق من سلامة مجلة علمية قبل النشر وتجنب المجلات المفترسة. اسم المجلة: [اكتب الاسم]، ورقم ISSN: [اكتب الرقم].')">
+            <strong>4. مساعد النشر العلمي الآمن</strong>
+            <span>فحص المجلات والتصنيفات وفق Scopus وWoS وDOAJ</span>
+          </button>
+
+          <button class="prompt-btn" onclick="copyPrompt('اكتب لي قالب رسالة تواصل أكاديمية احترافية باللغة الإنجليزية لطلب تعاون بحثي مشترك في تخصص: [اكتب التخصص].')">
+            <strong>5. قوالب التواصل الأكاديمي</strong>
+            <span>صياغة رسائل رسمية للشراكة والإشراف المشترك</span>
+          </button>
+        </div>
+        <div id="copyToast" class="copy-toast">تم نسخ قالب السؤال! الصقه في نافذة المحادثة (Ctrl + V)</div>
+      </div>
+
+      <div class="panel">
+        <h2>إرشادات الاستخدام</h2>
+        <div class="notice-box">
+          • اختر الخدمة المناسبة من اليمين لنسخ قالب السؤال تلقائياً.<br />
+          • يُرجى عدم إدخال أي بيانات بحثية سرية أو غير منشورة لحماية الملكية الفكرية.<br />
+          • راجع دائماً الروابط والمصادر الرسمية المرفقة في ردود المساعد.
+        </div>
+      </div>
+    </aside>
+
+    <section class="assistant-box">
+      <div class="assistant-icon">PSU</div>
+      <h3>نافذة المساعد الذكي التفاعلي</h3>
+      <p>
+        يُتيح المساعد الذكي للباحثين وأعضاء هيئة التدريس بجامعة بورسعيد إرشاداً منظماً لرحلة التعاون البحثي الدولي، واكتشاف الباحثين والمؤسسات عبر OpenAlex، وتقييم الشركاء وفق نموذج الـ 100 نقطة، والتحقق من سلامة المجلات العلمية وصياغة رسائل التواصل الأكاديمي.
+      </p>
+
+      <a
+        class="launch-btn"
+        href="https://solavaelgohary.app.n8n.cloud/webhook/acd2f1b1-dfec-44e3-a0f3-ae4511f6544a/chat"
+        target="_blank"
+        rel="noopener">
+        فتح المحادثة التفاعلية الآن ↗
+      </a>
+
+      <div class="steps-mini">
+        <strong>طريقة الاستخدام السريعة:</strong>
+        ١. اضغط على البطاقة المناسبة في القائمة اليمنى لنسخ قالب السؤال مع إكمال بيانات تخصصك.<br />
+        ٢. اضغط على زر <strong>فتح المحادثة التفاعلية الآن</strong> لفتح نافذة المساعد المباشرة.<br />
+        ٣. الصق السؤال (Ctrl + V) وأرسله للحصول على إجابة مخصصة ومصادر موثقة.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    الإدارة العامة للمكتبات – جامعة بورسعيد | جميع الحقوق محفوظة &copy; 2026
+  </footer>
+
+  <script>
+    function copyPrompt(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 3500);
+      });
+    }
+  </script>
+
+</body>
+</html>
